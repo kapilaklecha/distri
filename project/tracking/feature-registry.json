@@ -1,0 +1,1970 @@
+{
+  "schemaVersion": 2,
+  "updatedAt": "2026-11-26",
+  "planning": {
+    "maxMilestonesPerSprint": 3,
+    "maxTicketsPerMilestone": 5,
+    "workableMilestoneStatuses": [
+      "ACTIVE"
+    ]
+  },
+  "sprints": [
+    {
+      "id": "SPRINT-000",
+      "title": "Bootstrap quality system",
+      "description": "Create the repository baseline, enforceable quality gates, and agent handoff rules before product work.",
+      "goal": "Make the repository safe for one-feature-at-a-time agent work.",
+      "status": "COMPLETE",
+      "previousStatus": "ACTIVE",
+      "startDate": "2026-11-26",
+      "targetEndDate": "2026-11-27",
+      "milestoneIds": [
+        "MS-000-1",
+        "MS-000-2",
+        "MS-000-3"
+      ],
+      "exitCriteria": [
+        "All bootstrap tickets are DONE with recorded evidence.",
+        "The registry validator and progress report are generated from one source of truth.",
+        "Agent handoff rules are written and reviewed."
+      ],
+      "createdAt": "2026-11-26",
+      "updatedAt": "2026-11-27",
+      "completedAt": "2026-11-27"
+    },
+    {
+      "id": "SPRINT-001",
+      "title": "Remote enforcement and first slice",
+      "description": "Finish remote quality enforcement while preparing the first product vertical slice.",
+      "goal": "Prove remote gates and define one bounded product slice that an agent can implement without guessing.",
+      "status": "ACTIVE",
+      "previousStatus": "PLANNED",
+      "startDate": "2026-11-27",
+      "targetEndDate": "2026-12-04",
+      "milestoneIds": [
+        "MS-001-1",
+        "MS-001-2",
+        "MS-001-3"
+      ],
+      "exitCriteria": [
+        "Remote CI execution is observed and recorded.",
+        "Branch protection is active and recorded.",
+        "The first product slice is selected, implemented, reviewed, and verified."
+      ],
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27",
+      "completedAt": null
+    },
+    {
+      "id": "SPRINT-002",
+      "title": "Transparent tracking write channel",
+      "description": "Protect sprint, milestone, and ticket records with script-only writes and an append-only ledger.",
+      "goal": "Tracking history stays transparent and cannot be changed by accident.",
+      "status": "COMPLETE",
+      "previousStatus": "ACTIVE",
+      "startDate": "2026-11-27",
+      "targetEndDate": "2026-12-04",
+      "milestoneIds": [
+        "MS-002-1"
+      ],
+      "exitCriteria": [
+        "Tracking records are created and changed only by scripts that append ledger entries.",
+        "The verify gate rejects direct edits, deleted entries, and tampered ledger records."
+      ],
+      "createdAt": "2026-11-26",
+      "updatedAt": "2026-11-26",
+      "completedAt": "2026-11-26"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "MS-000-1",
+      "sprintId": "SPRINT-000",
+      "title": "Repository baseline and gates",
+      "description": "Initialize the repository, record the baseline, and make local quality gates enforceable.",
+      "goal": "Every change must pass a truthful local gate before review.",
+      "status": "COMPLETE",
+      "previousStatus": "ACTIVE",
+      "ticketIds": [
+        "CF-Q0-001",
+        "CF-Q1-001",
+        "CF-Q3-001",
+        "CF-Q4-001"
+      ],
+      "exitCriteria": [
+        "Repository baseline and quality policy exist.",
+        "Registry and format gates pass.",
+        "Architecture boundaries are checked or truthfully skipped."
+      ],
+      "createdAt": "2026-11-26",
+      "updatedAt": "2026-11-27",
+      "completedAt": "2026-11-27"
+    },
+    {
+      "id": "MS-000-2",
+      "sprintId": "SPRINT-000",
+      "title": "Policy and evidence controls",
+      "description": "Add privacy, state, review, and agent-process controls that prevent false completion claims.",
+      "goal": "Evidence rules must make fake PASS claims impossible.",
+      "status": "COMPLETE",
+      "previousStatus": "ACTIVE",
+      "ticketIds": [
+        "CF-Q5-001",
+        "CF-Q6-001",
+        "CF-Q8-001",
+        "CF-Q8-002",
+        "CF-Q12-001"
+      ],
+      "exitCriteria": [
+        "Review and verification evidence rules are enforced.",
+        "Agent process is written and protected.",
+        "Independent review has no blocking findings."
+      ],
+      "createdAt": "2026-11-26",
+      "updatedAt": "2026-11-27",
+      "completedAt": "2026-11-27"
+    },
+    {
+      "id": "MS-000-3",
+      "sprintId": "SPRINT-000",
+      "title": "Readiness and tooling",
+      "description": "Record manual setup, progress reporting, and the accepted pnpm and Turborepo tooling baseline.",
+      "goal": "Progress and tooling decisions must be visible from the registry.",
+      "status": "COMPLETE",
+      "previousStatus": "ACTIVE",
+      "ticketIds": [
+        "CF-Q9-001",
+        "CF-Q10-001",
+        "CF-Q10-002",
+        "CF-Q10-003"
+      ],
+      "exitCriteria": [
+        "Manual setup items are explicit.",
+        "Progress report is generated from the registry.",
+        "Tooling ADR is reconciled and accepted."
+      ],
+      "createdAt": "2026-11-26",
+      "updatedAt": "2026-11-27",
+      "completedAt": "2026-11-27"
+    },
+    {
+      "id": "MS-001-1",
+      "sprintId": "SPRINT-001",
+      "title": "Remote quality enforcement",
+      "description": "Observe remote CI execution and enable branch protection for the quality gate.",
+      "goal": "No merge can bypass the same verification gates that agents run locally.",
+      "status": "BLOCKED",
+      "previousStatus": "ACTIVE",
+      "ticketIds": [
+        "CF-Q2-001",
+        "CF-Q7-001"
+      ],
+      "exitCriteria": [
+        "CI run URL and result are recorded in manual setup evidence.",
+        "Branch protection requiring quality checks is active and recorded."
+      ],
+      "blockedReason": "Remote repository setup is pending administrator action.",
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27",
+      "completedAt": null
+    },
+    {
+      "id": "MS-001-2",
+      "sprintId": "SPRINT-001",
+      "title": "First vertical slice plan",
+      "description": "Select and implement one bounded product slice with explicit contracts, tests, and evidence.",
+      "goal": "The human can see exactly what the agent will build before work starts.",
+      "status": "ACTIVE",
+      "previousStatus": "PLANNED",
+      "ticketIds": [
+        "CF-001-001"
+      ],
+      "exitCriteria": [
+        "The selected bounded context and contract are recorded in the ticket.",
+        "Implementation passes focused tests, full verification, and independent review."
+      ],
+      "blockedReason": null,
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27",
+      "completedAt": null
+    },
+    {
+      "id": "MS-001-3",
+      "sprintId": "SPRINT-001",
+      "title": "AI planning model",
+      "description": "Upgrade the registry so agents plan sprints, milestones, and tickets before implementation.",
+      "goal": "A human can see the whole sprint plan and the next agent action without guessing.",
+      "status": "COMPLETE",
+      "previousStatus": "ACTIVE",
+      "ticketIds": [
+        "CF-Q11-001"
+      ],
+      "exitCriteria": [
+        "Sprint, milestone, and ticket contracts are explicit and validated.",
+        "Progress report shows current sprint, milestone goals, and next work.",
+        "Agent process requires full sprint planning before ticket execution."
+      ],
+      "blockedReason": null,
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27",
+      "completedAt": "2026-11-27"
+    },
+    {
+      "id": "MS-002-1",
+      "sprintId": "SPRINT-002",
+      "title": "Append-only tracking controls",
+      "description": "Add enforceable creation, transition, and update scripts plus an integrity gate for tracking records.",
+      "goal": "Direct tracking edits fail verification and every accepted change has a reviewable ledger entry.",
+      "status": "COMPLETE",
+      "previousStatus": "ACTIVE",
+      "ticketIds": [
+        "CF-Q13-001"
+      ],
+      "exitCriteria": [
+        "Sprint, milestone, and ticket creation requires a script.",
+        "Status and evidence updates require a script.",
+        "Direct edits, deleted ledger entries, and tampered entries fail the gate."
+      ],
+      "blockedReason": null,
+      "createdAt": "2026-11-26",
+      "updatedAt": "2026-11-26",
+      "completedAt": "2026-11-26"
+    }
+  ],
+  "references": {
+    "adrs": [
+      "ADR-001",
+      "ADR-002",
+      "ADR-003",
+      "ADR-004",
+      "ADR-005",
+      "ADR-006",
+      "ADR-007",
+      "ADR-008",
+      "ADR-009",
+      "ADR-010",
+      "ADR-019"
+    ],
+    "requiredAdrs": [
+      "ADR-001",
+      "ADR-002",
+      "ADR-003",
+      "ADR-004",
+      "ADR-005",
+      "ADR-006",
+      "ADR-007",
+      "ADR-008",
+      "ADR-009",
+      "ADR-010",
+      "ADR-019"
+    ],
+    "sources": [
+      "BOOTSTRAP",
+      "BACKLOG",
+      "SPEC",
+      "LLD-V2",
+      "LLD-V3",
+      "QUALITY-POLICY",
+      "ARCH-RULES",
+      "REVIEW",
+      "PROGRESS",
+      "METRICS",
+      "MANUAL-SETUP",
+      "AGENT-PROCESS",
+      "PLANNING-MODEL"
+    ]
+  },
+  "traceability": [
+    {
+      "requirementId": "ADR-001",
+      "featureIds": [
+        "CF-Q4-001",
+        "CF-001-001"
+      ],
+      "status": "pending",
+      "verificationArtifact": null,
+      "verificationMethod": "future bounded-context verification under CF-001-001"
+    },
+    {
+      "requirementId": "ADR-002",
+      "featureIds": [
+        "CF-001-001"
+      ],
+      "status": "pending",
+      "verificationArtifact": null,
+      "verificationMethod": "future PostgreSQL-authority verification under CF-001-001"
+    },
+    {
+      "requirementId": "ADR-003",
+      "featureIds": [
+        "CF-Q3-001",
+        "CF-001-001"
+      ],
+      "status": "pending",
+      "verificationArtifact": null,
+      "verificationMethod": "future outbox-and-inbox verification under CF-001-001"
+    },
+    {
+      "requirementId": "ADR-004",
+      "featureIds": [
+        "CF-Q5-001"
+      ],
+      "status": "pending",
+      "verificationArtifact": null,
+      "verificationMethod": "future publication-state verification under CF-001-001"
+    },
+    {
+      "requirementId": "ADR-005",
+      "featureIds": [
+        "CF-Q6-001"
+      ],
+      "status": "pending",
+      "verificationArtifact": null,
+      "verificationMethod": "future unknown-outcome reconciliation verification under CF-001-001"
+    },
+    {
+      "requirementId": "ADR-006",
+      "featureIds": [
+        "CF-Q4-001"
+      ],
+      "status": "pending",
+      "verificationArtifact": null,
+      "verificationMethod": "future bounded-fan-out verification under CF-001-001"
+    },
+    {
+      "requirementId": "ADR-007",
+      "featureIds": [
+        "CF-Q5-001"
+      ],
+      "status": "pending",
+      "verificationArtifact": null,
+      "verificationMethod": "future capability-snapshot verification under CF-001-001"
+    },
+    {
+      "requirementId": "ADR-008",
+      "featureIds": [
+        "CF-Q8-001"
+      ],
+      "status": "pending",
+      "verificationArtifact": null,
+      "verificationMethod": "future rendition-reuse verification under CF-001-001"
+    },
+    {
+      "requirementId": "ADR-009",
+      "featureIds": [
+        "CF-Q8-001"
+      ],
+      "status": "pending",
+      "verificationArtifact": null,
+      "verificationMethod": "future upload-lifecycle verification under CF-001-001"
+    },
+    {
+      "requirementId": "ADR-010",
+      "featureIds": [
+        "CF-Q8-001"
+      ],
+      "status": "pending",
+      "verificationArtifact": null,
+      "verificationMethod": "future asset-ownership verification under CF-001-001"
+    },
+    {
+      "requirementId": "ADR-019",
+      "featureIds": [
+        "CF-Q1-001"
+      ],
+      "status": "pending",
+      "verificationArtifact": null,
+      "verificationMethod": "future CI and workspace-task verification after the first remote run"
+    }
+  ],
+  "items": [
+    {
+      "sprintId": "SPRINT-000",
+      "milestoneId": "MS-000-1",
+      "id": "CF-Q0-001",
+      "title": "Quality baseline established before changes",
+      "type": "chore",
+      "parentId": null,
+      "status": "DONE",
+      "previousStatus": "REVIEW",
+      "priority": "P0",
+      "risk": "high",
+      "owner": "agent",
+      "dependencies": [],
+      "specReference": "Bootstrap Q0",
+      "sourceRefs": [
+        "BOOTSTRAP",
+        "SPEC",
+        "LLD-V2",
+        "LLD-V3"
+      ],
+      "adrRefs": [],
+      "acceptanceCriteria": [
+        {
+          "id": "AC-Q0-1",
+          "description": "Existing repository state is inspected and recorded before edits",
+          "status": "verified",
+          "evidence": [
+            "quality/reports/BASELINE.md",
+            "quality/reports/REVIEW.md"
+          ]
+        }
+      ],
+      "implementation": {
+        "status": "done",
+        "files": [
+          "quality/reports/BASELINE.md"
+        ],
+        "reason": null
+      },
+      "tests": {
+        "status": "not_required",
+        "cases": [],
+        "evidence": [],
+        "reason": "Baseline is an inspection record; validator tests cover the registry artifact"
+      },
+      "review": {
+        "status": "done",
+        "findings": [],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "verification": {
+        "status": "passed",
+        "commands": [
+          "pnpm run verify",
+          "pnpm run progress"
+        ],
+        "evidence": [
+          "quality/reports/REVIEW.md",
+          "quality/reports/PROGRESS.md"
+        ]
+      },
+      "blockedReason": null,
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27",
+      "completedAt": "2026-11-27"
+    },
+    {
+      "sprintId": "SPRINT-000",
+      "milestoneId": "MS-000-1",
+      "id": "CF-Q1-001",
+      "title": "Local mandatory verify command",
+      "type": "chore",
+      "parentId": null,
+      "status": "DONE",
+      "previousStatus": "REVIEW",
+      "priority": "P0",
+      "risk": "high",
+      "owner": "agent",
+      "dependencies": [
+        "CF-Q0-001"
+      ],
+      "specReference": "Bootstrap Q1",
+      "sourceRefs": [
+        "BOOTSTRAP",
+        "QUALITY-POLICY"
+      ],
+      "adrRefs": [
+        "ADR-019"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "AC-Q1-1",
+          "description": "pnpm run verify runs every local gate and fails on any FAIL result",
+          "status": "verified",
+          "evidence": [
+            "quality/reports/REVIEW.md",
+            "quality/scripts/verify.mjs"
+          ]
+        },
+        {
+          "id": "AC-Q1-2",
+          "description": "Unexecuted checks report SKIP rather than PASS",
+          "status": "verified",
+          "evidence": [
+            "quality/tests/verify.test.mjs",
+            "quality/reports/REVIEW.md"
+          ]
+        }
+      ],
+      "implementation": {
+        "status": "done",
+        "files": [
+          "quality/scripts/verify.mjs",
+          "package.json"
+        ],
+        "reason": null
+      },
+      "tests": {
+        "status": "passed",
+        "cases": [
+          "verify maps successful execution to PASS",
+          "verify maps skip exit code to SKIP",
+          "verify maps failure and spawn errors to FAIL"
+        ],
+        "evidence": [
+          "quality/tests/verify.test.mjs",
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "review": {
+        "status": "done",
+        "findings": [],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "verification": {
+        "status": "passed",
+        "commands": [
+          "pnpm test",
+          "pnpm run verify"
+        ],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ]
+      },
+      "blockedReason": null,
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27",
+      "completedAt": "2026-11-27"
+    },
+    {
+      "sprintId": "SPRINT-001",
+      "milestoneId": "MS-001-1",
+      "id": "CF-Q2-001",
+      "title": "CI workflow for mandatory checks",
+      "type": "chore",
+      "parentId": null,
+      "status": "BLOCKED",
+      "previousStatus": "IMPLEMENTED",
+      "priority": "P0",
+      "risk": "high",
+      "owner": "maintainer",
+      "dependencies": [
+        "CF-Q1-001"
+      ],
+      "specReference": "Bootstrap Q2",
+      "sourceRefs": [
+        "BOOTSTRAP",
+        "MANUAL-SETUP"
+      ],
+      "adrRefs": [
+        "ADR-003",
+        "ADR-019"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "AC-Q2-1",
+          "description": "CI runs pnpm install --frozen-lockfile and ppnpm run verify on pull requests and main",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "AC-Q2-2",
+          "description": "At least one remote CI run is observed and recorded",
+          "status": "pending",
+          "evidence": []
+        }
+      ],
+      "implementation": {
+        "status": "done",
+        "files": [
+          ".github/workflows/quality.yml"
+        ],
+        "reason": null
+      },
+      "tests": {
+        "status": "not_required",
+        "cases": [],
+        "evidence": [],
+        "reason": "Workflow authored; local gate verified but remote execution is NOT RUN"
+      },
+      "review": {
+        "status": "pending",
+        "findings": [],
+        "evidence": [],
+        "reason": null
+      },
+      "verification": {
+        "status": "not_run",
+        "commands": [
+          "pnpm run verify"
+        ],
+        "evidence": [
+          "NOT RUN: no remote repository or CI execution observed"
+        ]
+      },
+      "blockedReason": "Remote repository is not configured; CI workflow cannot be observed executing. Reviewer required CI to be reported NOT RUN rather than passed.",
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27",
+      "completedAt": null
+    },
+    {
+      "sprintId": "SPRINT-000",
+      "milestoneId": "MS-000-1",
+      "id": "CF-Q3-001",
+      "title": "Test harness and conventions",
+      "type": "chore",
+      "parentId": null,
+      "status": "DONE",
+      "previousStatus": "REVIEW",
+      "priority": "P0",
+      "risk": "medium",
+      "owner": "agent",
+      "dependencies": [
+        "CF-Q1-001"
+      ],
+      "specReference": "Bootstrap Q3",
+      "sourceRefs": [
+        "BOOTSTRAP",
+        "QUALITY-POLICY"
+      ],
+      "adrRefs": [
+        "ADR-003"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "AC-Q3-1",
+          "description": "Test conventions are documented",
+          "status": "verified",
+          "evidence": [
+            "quality/tests/README.md",
+            "quality/reports/REVIEW.md"
+          ]
+        },
+        {
+          "id": "AC-Q3-2",
+          "description": "All discovered test files execute in pnpm test and pnpm run verify",
+          "status": "verified",
+          "evidence": [
+            "quality/scripts/run-tests.mjs",
+            "quality/reports/REVIEW.md"
+          ]
+        }
+      ],
+      "implementation": {
+        "status": "done",
+        "files": [
+          "quality/scripts/run-tests.mjs",
+          "quality/scripts/check-test-integrity.mjs",
+          "quality/tests/README.md"
+        ],
+        "reason": null
+      },
+      "tests": {
+        "status": "passed",
+        "cases": [
+          "registry validator tests",
+          "architecture tests",
+          "verify status mapping tests"
+        ],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "review": {
+        "status": "done",
+        "findings": [],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "verification": {
+        "status": "passed",
+        "commands": [
+          "pnpm test",
+          "pnpm run verify"
+        ],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ]
+      },
+      "blockedReason": null,
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27",
+      "completedAt": "2026-11-27"
+    },
+    {
+      "sprintId": "SPRINT-000",
+      "milestoneId": "MS-000-1",
+      "id": "CF-Q4-001",
+      "title": "Architecture boundary checks",
+      "type": "chore",
+      "parentId": null,
+      "status": "DONE",
+      "previousStatus": "REVIEW",
+      "priority": "P0",
+      "risk": "high",
+      "owner": "agent",
+      "dependencies": [
+        "CF-Q3-001"
+      ],
+      "specReference": "Bootstrap Q4 and architecture rules",
+      "sourceRefs": [
+        "BOOTSTRAP",
+        "ARCH-RULES",
+        "LLD-V3"
+      ],
+      "adrRefs": [
+        "ADR-001",
+        "ADR-006"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "AC-Q4-1",
+          "description": "Forbidden imports are detected for static, require, dynamic, re-export, and side-effect forms",
+          "status": "verified",
+          "evidence": [
+            "quality/tests/architecture.test.mjs",
+            "quality/reports/REVIEW.md"
+          ]
+        }
+      ],
+      "implementation": {
+        "status": "done",
+        "files": [
+          "quality/scripts/check-architecture.mjs",
+          "quality/architecture/RULES.md"
+        ],
+        "reason": null
+      },
+      "tests": {
+        "status": "passed",
+        "cases": [
+          "allowed domain import passes",
+          "forbidden framework import fails across import forms"
+        ],
+        "evidence": [
+          "quality/tests/architecture.test.mjs",
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "review": {
+        "status": "done",
+        "findings": [],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "verification": {
+        "status": "passed",
+        "commands": [
+          "pnpm test",
+          "pnpm run verify"
+        ],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ]
+      },
+      "blockedReason": null,
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27",
+      "completedAt": "2026-11-27"
+    },
+    {
+      "sprintId": "SPRINT-000",
+      "milestoneId": "MS-000-2",
+      "id": "CF-Q5-001",
+      "title": "One-feature contract and feature registry",
+      "type": "chore",
+      "parentId": null,
+      "status": "DONE",
+      "previousStatus": "REVIEW",
+      "priority": "P0",
+      "risk": "high",
+      "owner": "agent",
+      "dependencies": [
+        "CF-Q4-001"
+      ],
+      "specReference": "Bootstrap Q5",
+      "sourceRefs": [
+        "BOOTSTRAP",
+        "BACKLOG",
+        "LLD-V3"
+      ],
+      "adrRefs": [
+        "ADR-004",
+        "ADR-007"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "AC-Q5-1",
+          "description": "Registry schema validates status, dependencies, cycles, parent-child reconciliation, evidence, and ADR/source references",
+          "status": "verified",
+          "evidence": [
+            "quality/scripts/lib/registry.mjs",
+            "quality/tests/registry.test.mjs",
+            "quality/reports/REVIEW.md"
+          ]
+        }
+      ],
+      "implementation": {
+        "status": "done",
+        "files": [
+          "project/tracking/feature-registry.json",
+          "project/tracking/templates/feature.json",
+          "quality/scripts/lib/registry.mjs"
+        ],
+        "reason": null
+      },
+      "tests": {
+        "status": "passed",
+        "cases": [
+          "valid registry passes",
+          "invalid fixture fails",
+          "bad transition detected",
+          "invalid dependency detected",
+          "unknown ADR reference detected",
+          "missing required field detected",
+          "parent and child reconciliation detected",
+          "dependency cycle detected",
+          "DONE evidence is required"
+        ],
+        "evidence": [
+          "quality/tests/registry.test.mjs",
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "review": {
+        "status": "done",
+        "findings": [],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "verification": {
+        "status": "passed",
+        "commands": [
+          "pnpm run check:registry",
+          "pnpm test",
+          "pnpm run verify"
+        ],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ]
+      },
+      "blockedReason": null,
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27",
+      "completedAt": "2026-11-27"
+    },
+    {
+      "sprintId": "SPRINT-000",
+      "milestoneId": "MS-000-2",
+      "id": "CF-Q6-001",
+      "title": "Independent review protocol",
+      "type": "chore",
+      "parentId": null,
+      "status": "DONE",
+      "previousStatus": "REVIEW",
+      "priority": "P0",
+      "risk": "high",
+      "owner": "agent",
+      "dependencies": [
+        "CF-Q5-001"
+      ],
+      "specReference": "Bootstrap Q6",
+      "sourceRefs": [
+        "BOOTSTRAP",
+        "REVIEW"
+      ],
+      "adrRefs": [
+        "ADR-005"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "AC-Q6-1",
+          "description": "Review checklist and completion evidence template exist and were applied by an independent reviewer",
+          "status": "verified",
+          "evidence": [
+            "quality/feature-contract/REVIEW_CHECKLIST.md",
+            "quality/feature-contract/COMPLETION_REPORT_TEMPLATE.md",
+            "quality/reports/REVIEW.md"
+          ]
+        }
+      ],
+      "implementation": {
+        "status": "done",
+        "files": [
+          "quality/feature-contract/REVIEW_CHECKLIST.md",
+          "quality/feature-contract/COMPLETION_REPORT_TEMPLATE.md",
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "tests": {
+        "status": "passed",
+        "cases": [
+          "independent review executed",
+          "blocking findings resolved and recorded"
+        ],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "review": {
+        "status": "done",
+        "findings": [],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "verification": {
+        "status": "passed",
+        "commands": [
+          "pnpm run verify"
+        ],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ]
+      },
+      "blockedReason": null,
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27",
+      "completedAt": "2026-11-27"
+    },
+    {
+      "sprintId": "SPRINT-001",
+      "milestoneId": "MS-001-1",
+      "id": "CF-Q7-001",
+      "title": "Manual merge checklist and branch protection record",
+      "type": "chore",
+      "parentId": null,
+      "status": "BLOCKED",
+      "previousStatus": "IMPLEMENTED",
+      "priority": "P1",
+      "risk": "medium",
+      "owner": "maintainer",
+      "dependencies": [
+        "CF-Q2-001",
+        "CF-Q6-001"
+      ],
+      "specReference": "Bootstrap Q7",
+      "sourceRefs": [
+        "BOOTSTRAP",
+        "MANUAL-SETUP"
+      ],
+      "adrRefs": [],
+      "acceptanceCriteria": [
+        {
+          "id": "AC-Q7-1",
+          "description": "Required remote protections are recorded and verified by an administrator",
+          "status": "pending",
+          "evidence": []
+        }
+      ],
+      "implementation": {
+        "status": "done",
+        "files": [
+          "quality/reports/MANUAL_SETUP.md",
+          ".github/pull_request_template.md"
+        ],
+        "reason": null
+      },
+      "tests": {
+        "status": "not_required",
+        "cases": [],
+        "evidence": [],
+        "reason": "Repository settings require administrator action and cannot be verified locally"
+      },
+      "review": {
+        "status": "pending",
+        "findings": [],
+        "evidence": [],
+        "reason": null
+      },
+      "verification": {
+        "status": "not_run",
+        "commands": [
+          "pnpm run check:policy"
+        ],
+        "evidence": [
+          "NOT RUN: branch protection is not active and no remote settings were observed"
+        ]
+      },
+      "blockedReason": "Remote repository settings require administrator action; branch protection is not active.",
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27",
+      "completedAt": null
+    },
+    {
+      "sprintId": "SPRINT-000",
+      "milestoneId": "MS-000-2",
+      "id": "CF-Q8-001",
+      "title": "Coding agent protocol",
+      "type": "chore",
+      "parentId": null,
+      "status": "DONE",
+      "previousStatus": "REVIEW",
+      "priority": "P0",
+      "risk": "medium",
+      "owner": "agent",
+      "dependencies": [
+        "CF-Q6-001"
+      ],
+      "specReference": "Bootstrap Q8",
+      "sourceRefs": [
+        "BOOTSTRAP",
+        "QUALITY-POLICY",
+        "REVIEW"
+      ],
+      "adrRefs": [
+        "ADR-008",
+        "ADR-009",
+        "ADR-010"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "AC-Q8-1",
+          "description": "A root agent protocol documents read, plan, implement, verify, review, fix, report, and session handoff",
+          "status": "verified",
+          "evidence": [
+            "AGENTS.md",
+            "quality/reports/REVIEW.md"
+          ]
+        }
+      ],
+      "implementation": {
+        "status": "done",
+        "files": [
+          "AGENTS.md"
+        ],
+        "reason": null
+      },
+      "tests": {
+        "status": "passed",
+        "cases": [
+          "local gate executed from AGENTS.md protocol",
+          "independent review executed"
+        ],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "review": {
+        "status": "done",
+        "findings": [],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "verification": {
+        "status": "passed",
+        "commands": [
+          "pnpm run verify",
+          "pnpm run progress"
+        ],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ]
+      },
+      "blockedReason": null,
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27",
+      "completedAt": "2026-11-27"
+    },
+    {
+      "sprintId": "SPRINT-000",
+      "milestoneId": "MS-000-3",
+      "id": "CF-Q9-001",
+      "title": "Quality metrics report",
+      "type": "chore",
+      "parentId": null,
+      "status": "DONE",
+      "previousStatus": "REVIEW",
+      "priority": "P2",
+      "risk": "low",
+      "owner": "agent",
+      "dependencies": [
+        "CF-Q10-003"
+      ],
+      "specReference": "Bootstrap Q9",
+      "sourceRefs": [
+        "BOOTSTRAP",
+        "METRICS",
+        "PROGRESS"
+      ],
+      "adrRefs": [],
+      "acceptanceCriteria": [
+        {
+          "id": "AC-Q9-1",
+          "description": "Metrics report exists and is generated from truthful registry state",
+          "status": "verified",
+          "evidence": [
+            "quality/reports/METRICS.md",
+            "quality/reports/PROGRESS.md",
+            "quality/reports/REVIEW.md"
+          ]
+        }
+      ],
+      "implementation": {
+        "status": "done",
+        "files": [
+          "quality/reports/METRICS.md",
+          "quality/scripts/report-progress.mjs"
+        ],
+        "reason": null
+      },
+      "tests": {
+        "status": "passed",
+        "cases": [
+          "progress report regenerated after registry correction"
+        ],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "review": {
+        "status": "done",
+        "findings": [],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "verification": {
+        "status": "passed",
+        "commands": [
+          "pnpm run progress",
+          "pnpm run verify"
+        ],
+        "evidence": [
+          "quality/reports/REVIEW.md",
+          "quality/reports/PROGRESS.md"
+        ]
+      },
+      "blockedReason": null,
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27",
+      "completedAt": "2026-11-27"
+    },
+    {
+      "sprintId": "SPRINT-000",
+      "milestoneId": "MS-000-3",
+      "id": "CF-Q10-001",
+      "title": "Feature registry validator",
+      "type": "chore",
+      "parentId": null,
+      "status": "DONE",
+      "previousStatus": "REVIEW",
+      "priority": "P0",
+      "risk": "high",
+      "owner": "agent",
+      "dependencies": [
+        "CF-Q0-001",
+        "CF-Q1-001"
+      ],
+      "specReference": "Bootstrap Q10",
+      "sourceRefs": [
+        "BOOTSTRAP",
+        "QUALITY-POLICY"
+      ],
+      "adrRefs": [
+        "ADR-004",
+        "ADR-007"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "AC-Q10-1-1",
+          "description": "Schema, status machine, dependencies, cycles, evidence, and references are validated",
+          "status": "verified",
+          "evidence": [
+            "quality/scripts/check-registry.mjs",
+            "quality/tests/registry.test.mjs",
+            "quality/reports/REVIEW.md"
+          ]
+        }
+      ],
+      "implementation": {
+        "status": "done",
+        "files": [
+          "quality/scripts/check-registry.mjs",
+          "quality/scripts/lib/registry.mjs"
+        ],
+        "reason": null
+      },
+      "tests": {
+        "status": "passed",
+        "cases": [
+          "valid registry passes",
+          "invalid fixture fails",
+          "bad transition detected",
+          "invalid dependency detected",
+          "unknown ADR reference detected",
+          "missing required field detected",
+          "parent and child reconciliation detected",
+          "dependency cycle detected",
+          "DONE evidence is required"
+        ],
+        "evidence": [
+          "quality/tests/registry.test.mjs",
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "review": {
+        "status": "done",
+        "findings": [],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "verification": {
+        "status": "passed",
+        "commands": [
+          "pnpm run check:registry",
+          "pnpm test",
+          "pnpm run verify"
+        ],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ]
+      },
+      "blockedReason": null,
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27",
+      "completedAt": "2026-11-27"
+    },
+    {
+      "sprintId": "SPRINT-000",
+      "milestoneId": "MS-000-3",
+      "id": "CF-Q10-002",
+      "title": "Trustworthy status reporting",
+      "type": "chore",
+      "parentId": "CF-Q10-001",
+      "status": "DONE",
+      "previousStatus": "REVIEW",
+      "priority": "P0",
+      "risk": "high",
+      "owner": "agent",
+      "dependencies": [
+        "CF-Q10-001"
+      ],
+      "specReference": "Bootstrap Q10",
+      "sourceRefs": [
+        "BOOTSTRAP",
+        "REVIEW"
+      ],
+      "adrRefs": [
+        "ADR-008"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "AC-Q10-2-1",
+          "description": "Statuses reflect executed work and DONE cannot be claimed without evidence",
+          "status": "verified",
+          "evidence": [
+            "project/tracking/feature-registry.json",
+            "quality/reports/PROGRESS.md",
+            "quality/reports/REVIEW.md"
+          ]
+        }
+      ],
+      "implementation": {
+        "status": "done",
+        "files": [
+          "project/tracking/feature-registry.json",
+          "quality/scripts/lib/registry.mjs"
+        ],
+        "reason": null
+      },
+      "tests": {
+        "status": "passed",
+        "cases": [
+          "DONE evidence is required",
+          "bad transition detected"
+        ],
+        "evidence": [
+          "quality/tests/registry.test.mjs",
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "review": {
+        "status": "done",
+        "findings": [],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "verification": {
+        "status": "passed",
+        "commands": [
+          "pnpm run check:registry",
+          "pnpm run progress",
+          "pnpm run verify"
+        ],
+        "evidence": [
+          "quality/reports/REVIEW.md",
+          "quality/reports/PROGRESS.md"
+        ]
+      },
+      "blockedReason": null,
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27",
+      "completedAt": "2026-11-27"
+    },
+    {
+      "sprintId": "SPRINT-000",
+      "milestoneId": "MS-000-3",
+      "id": "CF-Q10-003",
+      "title": "Progress dashboard and handoff",
+      "type": "chore",
+      "parentId": "CF-Q10-002",
+      "status": "DONE",
+      "previousStatus": "REVIEW",
+      "priority": "P1",
+      "risk": "medium",
+      "owner": "agent",
+      "dependencies": [
+        "CF-Q10-002"
+      ],
+      "specReference": "Bootstrap Q10",
+      "sourceRefs": [
+        "BOOTSTRAP",
+        "PROGRESS",
+        "BACKLOG"
+      ],
+      "adrRefs": [
+        "ADR-008"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "AC-Q10-3-1",
+          "description": "A generated progress report identifies current and next READY work",
+          "status": "verified",
+          "evidence": [
+            "quality/scripts/report-progress.mjs",
+            "quality/reports/PROGRESS.md",
+            "quality/reports/REVIEW.md"
+          ]
+        }
+      ],
+      "implementation": {
+        "status": "done",
+        "files": [
+          "quality/scripts/report-progress.mjs",
+          "quality/reports/PROGRESS.md"
+        ],
+        "reason": null
+      },
+      "tests": {
+        "status": "passed",
+        "cases": [
+          "progress report regenerated after registry correction"
+        ],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "review": {
+        "status": "done",
+        "findings": [],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "verification": {
+        "status": "passed",
+        "commands": [
+          "pnpm run progress",
+          "pnpm run verify"
+        ],
+        "evidence": [
+          "quality/reports/REVIEW.md",
+          "quality/reports/PROGRESS.md"
+        ]
+      },
+      "blockedReason": null,
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27",
+      "completedAt": "2026-11-27"
+    },
+    {
+      "sprintId": "SPRINT-000",
+      "milestoneId": "MS-000-2",
+      "id": "CF-Q8-002",
+      "title": "Detailed agent process file",
+      "type": "chore",
+      "parentId": null,
+      "status": "DONE",
+      "previousStatus": "REVIEW",
+      "priority": "P1",
+      "risk": "medium",
+      "owner": "agent",
+      "dependencies": [
+        "CF-Q8-001"
+      ],
+      "specReference": "Bootstrap Q8 and user request",
+      "sourceRefs": [
+        "BOOTSTRAP",
+        "AGENT-PROCESS",
+        "QUALITY-POLICY"
+      ],
+      "adrRefs": [
+        "ADR-008"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "AC-Q8-2-1",
+          "description": "A detailed agent process exists and the root agent instructions point to it",
+          "status": "verified",
+          "evidence": [
+            ".agents/PROCESS.md",
+            "AGENTS.md"
+          ]
+        },
+        {
+          "id": "AC-Q8-2-2",
+          "description": "The agent process is a protected quality path",
+          "status": "verified",
+          "evidence": [
+            "quality/POLICY.md",
+            "quality/scripts/check-policy-changes.mjs"
+          ]
+        }
+      ],
+      "implementation": {
+        "status": "done",
+        "files": [
+          ".agents/PROCESS.md",
+          "AGENTS.md",
+          "quality/POLICY.md",
+          "quality/scripts/check-policy-changes.mjs",
+          "quality/reports/MANUAL_SETUP.md"
+        ],
+        "reason": null
+      },
+      "tests": {
+        "status": "not_required",
+        "cases": [],
+        "evidence": [],
+        "reason": "Documentation and protected-path configuration are verified by the full gate and independent review"
+      },
+      "review": {
+        "status": "done",
+        "findings": [],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "verification": {
+        "status": "passed",
+        "commands": [
+          "pnpm run verify",
+          "pnpm run check:registry",
+          "pnpm run progress"
+        ],
+        "evidence": [
+          "quality/reports/REVIEW.md",
+          "quality/reports/PROGRESS.md"
+        ]
+      },
+      "blockedReason": null,
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27",
+      "completedAt": "2026-11-27"
+    },
+    {
+      "sprintId": "SPRINT-001",
+      "milestoneId": "MS-001-3",
+      "id": "CF-Q11-001",
+      "title": "Sprint and milestone planning model",
+      "type": "chore",
+      "parentId": null,
+      "status": "DONE",
+      "previousStatus": "REVIEW",
+      "priority": "P1",
+      "risk": "medium",
+      "owner": "agent",
+      "dependencies": [
+        "CF-Q8-002"
+      ],
+      "specReference": "User request for sprint, milestone, and AI-agent planning visibility",
+      "sourceRefs": [
+        "PLANNING-MODEL",
+        "AGENT-PROCESS",
+        "QUALITY-POLICY"
+      ],
+      "adrRefs": [],
+      "acceptanceCriteria": [
+        {
+          "id": "AC-Q11-1",
+          "description": "Registry contains sprint and milestone records with goal, description, and exit criteria",
+          "status": "verified",
+          "evidence": [
+            "project/tracking/feature-registry.json",
+            "project/tracking/templates/sprint.json",
+            "project/tracking/templates/milestone.json"
+          ]
+        },
+        {
+          "id": "AC-Q11-2",
+          "description": "Validator enforces sprint limits, milestone links, and ticket planning links",
+          "status": "verified",
+          "evidence": [
+            "quality/scripts/lib/registry.mjs",
+            "quality/tests/registry.test.mjs"
+          ]
+        },
+        {
+          "id": "AC-Q11-3",
+          "description": "Agent process requires a full sprint plan before ticket execution",
+          "status": "verified",
+          "evidence": [
+            ".agents/PROCESS.md",
+            "project/tracking/README.md"
+          ]
+        },
+        {
+          "id": "AC-Q11-4",
+          "description": "Progress report shows sprint goals, milestone goals, and next work",
+          "status": "verified",
+          "evidence": [
+            "quality/scripts/report-progress.mjs",
+            "quality/reports/PROGRESS.md"
+          ]
+        }
+      ],
+      "implementation": {
+        "status": "done",
+        "files": [
+          "project/tracking/feature-registry.json",
+          "project/tracking/templates/feature.json",
+          "project/tracking/templates/sprint.json",
+          "project/tracking/templates/milestone.json",
+          "project/tracking/README.md",
+          "quality/scripts/lib/registry.mjs",
+          "quality/scripts/report-progress.mjs",
+          "quality/tests/registry.test.mjs",
+          ".agents/PROCESS.md",
+          "AGENTS.md",
+          "quality/feature-contract/REVIEW_CHECKLIST.md",
+          "quality/feature-contract/COMPLETION_REPORT_TEMPLATE.md",
+          "quality/reports/REVIEW.md",
+          "quality/reports/PROGRESS.md"
+        ],
+        "reason": null
+      },
+      "tests": {
+        "status": "passed",
+        "cases": [
+          "pnpm test",
+          "pnpm run verify"
+        ],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "review": {
+        "status": "done",
+        "findings": [],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "verification": {
+        "status": "passed",
+        "commands": [
+          "pnpm test",
+          "pnpm run check:registry",
+          "pnpm run progress",
+          "pnpm run verify"
+        ],
+        "evidence": [
+          "quality/reports/REVIEW.md",
+          "quality/reports/PROGRESS.md"
+        ]
+      },
+      "blockedReason": null,
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27",
+      "completedAt": "2026-11-27"
+    },
+    {
+      "sprintId": "SPRINT-000",
+      "milestoneId": "MS-000-2",
+      "id": "CF-Q12-001",
+      "title": "AI agent onboarding contract",
+      "type": "chore",
+      "parentId": null,
+      "status": "DONE",
+      "previousStatus": "REVIEW",
+      "priority": "P1",
+      "risk": "medium",
+      "owner": "agent",
+      "dependencies": [
+        "CF-Q8-002",
+        "CF-Q11-001"
+      ],
+      "specReference": "User request to make the repository AI-agent friendly",
+      "sourceRefs": [
+        "AGENT-PROCESS",
+        "QUALITY-POLICY",
+        "PLANNING-MODEL",
+        "REVIEW"
+      ],
+      "adrRefs": [
+        "ADR-008"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "AC-Q12-1",
+          "description": "A new AI agent has canonical onboarding docs and thin platform adapters",
+          "status": "verified",
+          "evidence": [
+            "AGENTS.md",
+            ".agents/README.md",
+            ".agents/CODEBASE_MAP.md",
+            ".agents/CONVENTIONS.md",
+            ".agents/HANDOFF.md",
+            "CLAUDE.md",
+            ".github/copilot-instructions.md",
+            ".cursor/rules/agent.mdc"
+          ]
+        },
+        {
+          "id": "AC-Q12-2",
+          "description": "Agent context and contract commands exist and are enforced by the mandatory gate",
+          "status": "verified",
+          "evidence": [
+            "quality/scripts/agent-context.mjs",
+            "quality/scripts/check-agent-contract.mjs",
+            "quality/scripts/verify.mjs",
+            "quality/tests/agent-contract.test.mjs",
+            "quality/tests/verify.test.mjs"
+          ]
+        },
+        {
+          "id": "AC-Q12-3",
+          "description": "Source precedence and protected paths are consistent across policy, checker, and setup documentation",
+          "status": "verified",
+          "evidence": [
+            ".agents/CODEBASE_MAP.md",
+            "quality/POLICY.md",
+            "quality/scripts/check-policy-changes.mjs",
+            "quality/reports/MANUAL_SETUP.md"
+          ]
+        },
+        {
+          "id": "AC-Q12-4",
+          "description": "Independent review has no blocking findings after fixes",
+          "status": "verified",
+          "evidence": [
+            "quality/reports/REVIEW.md"
+          ]
+        }
+      ],
+      "implementation": {
+        "status": "done",
+        "files": [
+          "AGENTS.md",
+          ".agents/PROCESS.md",
+          ".agents/CODEBASE_MAP.md",
+          ".agents/CONVENTIONS.md",
+          ".agents/HANDOFF.md",
+          ".agents/README.md",
+          "CLAUDE.md",
+          ".github/copilot-instructions.md",
+          ".cursor/rules/agent.mdc",
+          "package.json",
+          "quality/scripts/verify.mjs",
+          "quality/scripts/check-policy-changes.mjs",
+          "quality/scripts/agent-context.mjs",
+          "quality/scripts/check-agent-contract.mjs",
+          "quality/tests/agent-contract.test.mjs",
+          "quality/tests/verify.test.mjs",
+          "quality/POLICY.md",
+          "quality/README.md",
+          "quality/reports/MANUAL_SETUP.md",
+          "quality/reports/REVIEW.md",
+          "quality/reports/PROGRESS.md",
+          "README.md",
+          "project/tracking/README.md",
+          "project/tracking/feature-registry.json"
+        ],
+        "reason": null
+      },
+      "tests": {
+        "status": "passed",
+        "cases": [
+          "valid agent contract passes",
+          "missing platform adapter detected",
+          "missing onboarding implementation detected",
+          "wrong script target detected",
+          "missing agent script detected",
+          "stale YAML registry detected",
+          "verify executes onboarding gates"
+        ],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "review": {
+        "status": "done",
+        "findings": [],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "verification": {
+        "status": "passed",
+        "commands": [
+          "pnpm test",
+          "pnpm run agent:context",
+          "pnpm run check:registry",
+          "pnpm run progress",
+          "pnpm run verify"
+        ],
+        "evidence": [
+          "quality/reports/REVIEW.md",
+          "quality/reports/PROGRESS.md"
+        ]
+      },
+      "blockedReason": null,
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27",
+      "completedAt": "2026-11-27"
+    },
+    {
+      "sprintId": "SPRINT-001",
+      "milestoneId": "MS-001-2",
+      "id": "CF-001-001",
+      "title": "Product repository assessment and first vertical slice",
+      "type": "feature",
+      "parentId": null,
+      "status": "READY",
+      "previousStatus": null,
+      "priority": "P0",
+      "risk": "high",
+      "owner": "maintainer",
+      "dependencies": [
+        "CF-Q10-003"
+      ],
+      "specReference": "Backlog CF-001",
+      "sourceRefs": [
+        "BACKLOG",
+        "SPEC",
+        "LLD-V3",
+        "ARCH-RULES"
+      ],
+      "adrRefs": [
+        "ADR-001",
+        "ADR-002",
+        "ADR-003"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "AC-001-1",
+          "description": "The first product feature is selected and completed under the one-feature-at-a-time rule",
+          "status": "pending",
+          "evidence": []
+        }
+      ],
+      "implementation": {
+        "status": "pending",
+        "files": [],
+        "reason": null
+      },
+      "tests": {
+        "status": "pending",
+        "cases": [],
+        "evidence": [],
+        "reason": null
+      },
+      "review": {
+        "status": "pending",
+        "findings": [],
+        "evidence": [],
+        "reason": null
+      },
+      "verification": {
+        "status": "pending",
+        "commands": [],
+        "evidence": []
+      },
+      "blockedReason": null,
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27",
+      "completedAt": null
+    },
+    {
+      "id": "CF-Q13-001",
+      "title": "Append-only tracking write channel",
+      "type": "chore",
+      "parentId": null,
+      "sprintId": "SPRINT-002",
+      "milestoneId": "MS-002-1",
+      "status": "DONE",
+      "previousStatus": "REVIEW",
+      "priority": "P1",
+      "risk": "medium",
+      "owner": "agent",
+      "dependencies": [
+        "CF-Q12-001"
+      ],
+      "specReference": "User request to prevent direct edits of tracking records",
+      "sourceRefs": [
+        "AGENT-PROCESS",
+        "QUALITY-POLICY",
+        "REVIEW"
+      ],
+      "adrRefs": [
+        "ADR-008"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "AC-Q13-1",
+          "description": "Sprints, milestones, and tickets are created only by scripts that append ledger entries",
+          "status": "verified",
+          "evidence": [
+            "quality/scripts/tracking-create.mjs",
+            "quality/scripts/tracking-init.mjs",
+            "quality/scripts/lib/tracking-ledger.mjs",
+            "project/tracking/ledger.json"
+          ]
+        },
+        {
+          "id": "AC-Q13-2",
+          "description": "Status and evidence changes are applied only by scripts that append before and after snapshots",
+          "status": "verified",
+          "evidence": [
+            "quality/scripts/tracking-transition.mjs",
+            "quality/scripts/tracking-update.mjs",
+            "quality/scripts/lib/tracking-ledger.mjs",
+            "project/tracking/ledger.json"
+          ]
+        },
+        {
+          "id": "AC-Q13-3",
+          "description": "Verification rejects direct tracking edits, deleted ledger entries, and tampered entries",
+          "status": "verified",
+          "evidence": [
+            "quality/scripts/check-tracking-integrity.mjs",
+            "quality/tests/tracking-ledger.test.mjs",
+            "quality/scripts/verify.mjs"
+          ]
+        },
+        {
+          "id": "AC-Q13-4",
+          "description": "Agent docs instruct all tracking writes to use the scripts and independent review has no blockers",
+          "status": "verified",
+          "evidence": [
+            "AGENTS.md",
+            ".agents/CONVENTIONS.md",
+            ".agents/PROCESS.md",
+            ".agents/HANDOFF.md",
+            "project/tracking/README.md",
+            "quality/reports/REVIEW.md"
+          ]
+        }
+      ],
+      "implementation": {
+        "status": "done",
+        "files": [
+          "quality/scripts/lib/tracking-ledger.mjs",
+          "quality/scripts/check-tracking-integrity.mjs",
+          "quality/scripts/tracking-init.mjs",
+          "quality/scripts/tracking-create.mjs",
+          "quality/scripts/tracking-transition.mjs",
+          "quality/scripts/tracking-update.mjs",
+          "quality/scripts/tracking-recover.mjs",
+          "quality/scripts/lib/registry.mjs",
+          "quality/scripts/report-progress.mjs",
+          "quality/scripts/check-registry.mjs",
+          "quality/scripts/check-agent-contract.mjs",
+          "quality/scripts/agent-context.mjs",
+          "quality/scripts/verify.mjs",
+          "quality/tests/tracking-ledger.test.mjs",
+          "quality/tests/registry.test.mjs",
+          "quality/tests/agent-contract.test.mjs",
+          "quality/tests/verify.test.mjs",
+          "package.json",
+          "AGENTS.md",
+          ".agents/CONVENTIONS.md",
+          ".agents/PROCESS.md",
+          ".agents/HANDOFF.md",
+          ".agents/CODEBASE_MAP.md",
+          "project/tracking/README.md",
+          "README.md",
+          "quality/README.md",
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "tests": {
+        "status": "passed",
+        "cases": [
+          "pnpm test",
+          "pnpm run check:tracking",
+          "pnpm run check:registry",
+          "pnpm run check:agent-contract",
+          "pnpm run agent:context",
+          "pnpm run verify"
+        ],
+        "evidence": [
+          "quality/tests/tracking-ledger.test.mjs",
+          "quality/tests/registry.test.mjs",
+          "quality/tests/agent-contract.test.mjs",
+          "quality/tests/verify.test.mjs"
+        ],
+        "reason": null
+      },
+      "review": {
+        "status": "done",
+        "findings": [],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ],
+        "reason": null
+      },
+      "verification": {
+        "status": "passed",
+        "commands": [
+          "pnpm run agent:context",
+          "pnpm run check:tracking",
+          "pnpm run check:registry",
+          "pnpm run check:agent-contract",
+          "pnpm run progress",
+          "pnpm test",
+          "pnpm run verify"
+        ],
+        "evidence": [
+          "quality/reports/REVIEW.md",
+          "quality/reports/PROGRESS.md"
+        ]
+      },
+      "blockedReason": null,
+      "createdAt": "2026-11-26",
+      "updatedAt": "2026-11-26",
+      "completedAt": "2026-11-26",
+      "reason": "Tracking write channel under independent review"
+    }
+  ]
+}

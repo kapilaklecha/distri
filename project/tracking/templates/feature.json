@@ -1,0 +1,51 @@
+{
+  "id": "TEMPLATE-000",
+  "title": "Example feature",
+  "type": "feature",
+  "parentId": null,
+  "sprintId": "SPRINT-000",
+  "milestoneId": "MS-000-0",
+  "status": "DRAFT",
+  "previousStatus": null,
+  "priority": "P1",
+  "risk": "medium",
+  "owner": "maintainer",
+  "dependencies": [],
+  "specReference": "source document and section",
+  "sourceRefs": ["SPEC"],
+  "adrRefs": [],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-1",
+      "description": "Observable behavior",
+      "status": "pending",
+      "evidence": []
+    }
+  ],
+  "implementation": {
+    "status": "pending",
+    "files": [],
+    "reason": null
+  },
+  "tests": {
+    "status": "pending",
+    "cases": [],
+    "evidence": [],
+    "reason": null
+  },
+  "review": {
+    "status": "pending",
+    "findings": [],
+    "evidence": [],
+    "reason": null
+  },
+  "verification": {
+    "status": "pending",
+    "commands": [],
+    "evidence": []
+  },
+  "blockedReason": null,
+  "createdAt": null,
+  "updatedAt": null,
+  "completedAt": null
+}

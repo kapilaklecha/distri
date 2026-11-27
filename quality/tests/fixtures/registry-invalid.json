@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 2,
+  "updatedAt": "",
+  "references": {
+    "adrs": ["ADR-001"],
+    "requiredAdrs": ["ADR-001", "ADR-999"],
+    "sources": ["fixture"]
+  },
+  "traceability": [
+    {
+      "requirementId": "ADR-001",
+      "featureIds": ["DUP"],
+      "status": "BOGUS",
+      "verificationArtifact": "missing-artifact",
+      "verificationMethod": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "DUP",
+      "title": "Invalid one",
+      "type": "feature",
+      "parentId": "MISSING",
+      "status": "DONE",
+      "previousStatus": "READY",
+      "priority": "P1",
+      "risk": "medium",
+      "owner": null,
+      "dependencies": ["MISSING"],
+      "specReference": "fixture",
+      "sourceRefs": ["MISSING-SOURCE"],
+      "adrRefs": ["MISSING-ADR"],
+      "acceptanceCriteria": [],
+      "implementation": {
+        "status": "done",
+        "files": [],
+        "reason": null
+      },
+      "tests": {
+        "status": "pending",
+        "cases": [],
+        "evidence": [],
+        "reason": null
+      },
+      "review": {
+        "status": "pending",
+        "findings": [],
+        "evidence": [],
+        "reason": null
+      },
+      "verification": {
+        "status": "pending",
+        "commands": [],
+        "evidence": []
+      },
+      "blockedReason": null,
+      "createdAt": null,
+      "updatedAt": null,
+      "completedAt": null
+    },
+    {
+      "id": "DUP",
+      "title": "Invalid two",
+      "type": "feature",
+      "parentId": null,
+      "status": "BOGUS",
+      "previousStatus": null,
+      "priority": "P1",
+      "risk": "medium",
+      "owner": null,
+      "dependencies": [],
+      "specReference": "fixture",
+      "sourceRefs": ["MISSING-SOURCE"],
+      "adrRefs": ["MISSING-ADR"],
+      "acceptanceCriteria": [],
+      "implementation": {
+        "status": "pending",
+        "files": [],
+        "reason": null
+      },
+      "tests": {
+        "status": "pending",
+        "cases": [],
+        "evidence": [],
+        "reason": null
+      },
+      "review": {
+        "status": "pending",
+        "findings": [],
+        "evidence": [],
+        "reason": null
+      },
+      "verification": {
+        "status": "pending",
+        "commands": [],
+        "evidence": []
+      },
+      "blockedReason": null,
+      "createdAt": null,
+      "updatedAt": null,
+      "completedAt": null
+    }
+  ]
+}

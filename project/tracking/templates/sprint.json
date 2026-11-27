@@ -1,0 +1,15 @@
+{
+  "id": "SPRINT-000",
+  "title": "Example sprint",
+  "description": "What this sprint changes and why it exists",
+  "goal": "One observable outcome at the end of the sprint",
+  "status": "PLANNED",
+  "previousStatus": null,
+  "startDate": "YYYY-MM-DD",
+  "targetEndDate": "YYYY-MM-DD",
+  "milestoneIds": ["MS-000-1"],
+  "exitCriteria": ["Observable condition that proves the sprint goal"],
+  "createdAt": "YYYY-MM-DD",
+  "updatedAt": "YYYY-MM-DD",
+  "completedAt": null
+}

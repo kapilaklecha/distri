@@ -1,0 +1,43 @@
+{
+  "name": "clipforge-factory",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.23.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "verify": "node quality/scripts/verify.mjs",
+    "verify:fast": "node quality/scripts/verify.mjs --fast",
+    "check:registry": "node quality/scripts/check-registry.mjs",
+    "check:agent-contract": "node quality/scripts/check-agent-contract.mjs",
+    "check:tracking": "node quality/scripts/check-tracking-integrity.mjs",
+    "agent:context": "node quality/scripts/agent-context.mjs",
+    "tracking:init": "node quality/scripts/tracking-init.mjs",
+    "tracking:create": "node quality/scripts/tracking-create.mjs",
+    "tracking:transition": "node quality/scripts/tracking-transition.mjs",
+    "tracking:update": "node quality/scripts/tracking-update.mjs",
+    "tracking:recover": "node quality/scripts/tracking-recover.mjs",
+    "check:format": "node quality/scripts/check-format.mjs",
+    "check:syntax": "node quality/scripts/check-syntax.mjs",
+    "check:lint": "node quality/scripts/check-lint.mjs",
+    "check:architecture": "node quality/scripts/check-architecture.mjs",
+    "check:test-integrity": "node quality/scripts/check-test-integrity.mjs",
+    "check:security": "node quality/scripts/check-security.mjs",
+    "check:secret-scan": "node quality/scripts/check-secret-scan.mjs",
+    "check:dependencies": "node quality/scripts/check-dependencies.mjs",
+    "check:types": "node quality/scripts/check-types.mjs",
+    "check:build": "node quality/scripts/check-build.mjs",
+    "check:policy": "node quality/scripts/check-policy-changes.mjs",
+    "test": "node quality/scripts/run-tests.mjs",
+    "test:workspaces": "turbo run test",
+    "build": "turbo run build",
+    "lint:workspaces": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "progress": "node quality/scripts/report-progress.mjs"
+  },
+  "devDependencies": {
+    "turbo": "2.11.13"
+  }
+}
