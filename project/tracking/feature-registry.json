@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-11-26",
+  "updatedAt": "2026-11-27",
   "planning": {
     "maxMilestonesPerSprint": 3,
     "maxTicketsPerMilestone": 5,
@@ -153,8 +153,8 @@
       "title": "Remote quality enforcement",
       "description": "Observe remote CI execution and enable branch protection for the quality gate.",
       "goal": "No merge can bypass the same verification gates that agents run locally.",
-      "status": "BLOCKED",
-      "previousStatus": "ACTIVE",
+      "status": "ACTIVE",
+      "previousStatus": "BLOCKED",
       "ticketIds": [
         "CF-Q2-001",
         "CF-Q7-001"
@@ -163,7 +163,7 @@
         "CI run URL and result are recorded in manual setup evidence.",
         "Branch protection requiring quality checks is active and recorded."
       ],
-      "blockedReason": "Remote repository setup is pending administrator action.",
+      "blockedReason": null,
       "createdAt": "2026-11-27",
       "updatedAt": "2026-11-27",
       "completedAt": null
@@ -541,8 +541,8 @@
       "title": "CI workflow for mandatory checks",
       "type": "chore",
       "parentId": null,
-      "status": "BLOCKED",
-      "previousStatus": "IMPLEMENTED",
+      "status": "DONE",
+      "previousStatus": "REVIEW",
       "priority": "P0",
       "risk": "high",
       "owner": "maintainer",
@@ -562,14 +562,21 @@
         {
           "id": "AC-Q2-1",
           "description": "CI runs pnpm install --frozen-lockfile and ppnpm run verify on pull requests and main",
-          "status": "pending",
-          "evidence": []
+          "status": "verified",
+          "evidence": [
+            ".github/workflows/quality.yml",
+            "quality/reports/MANUAL_SETUP.md",
+            "quality/reports/REVIEW.md"
+          ]
         },
         {
           "id": "AC-Q2-2",
           "description": "At least one remote CI run is observed and recorded",
-          "status": "pending",
-          "evidence": []
+          "status": "verified",
+          "evidence": [
+            "quality/reports/MANUAL_SETUP.md",
+            "quality/reports/REVIEW.md"
+          ]
         }
       ],
       "implementation": {
@@ -583,27 +590,35 @@
         "status": "not_required",
         "cases": [],
         "evidence": [],
-        "reason": "Workflow authored; local gate verified but remote execution is NOT RUN"
+        "reason": "Workflow behavior verified by the observed remote CI run; no unit tests required for the YAML workflow"
       },
       "review": {
-        "status": "pending",
+        "status": "done",
         "findings": [],
-        "evidence": [],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ],
         "reason": null
       },
       "verification": {
-        "status": "not_run",
+        "status": "passed",
         "commands": [
-          "pnpm run verify"
+          "pnpm test",
+          "pnpm run check:tracking",
+          "pnpm run check:registry",
+          "pnpm run verify",
+          "GET /repos/kapilaklecha/distri/actions/runs/46022638567",
+          "GET /repos/kapilaklecha/distri/actions/runs/46022638567/jobs"
         ],
         "evidence": [
-          "NOT RUN: no remote repository or CI execution observed"
+          "quality/reports/MANUAL_SETUP.md",
+          "quality/reports/REVIEW.md"
         ]
       },
-      "blockedReason": "Remote repository is not configured; CI workflow cannot be observed executing. Reviewer required CI to be reported NOT RUN rather than passed.",
+      "blockedReason": null,
       "createdAt": "2026-11-27",
       "updatedAt": "2026-11-27",
-      "completedAt": null
+      "completedAt": "2026-11-27"
     },
     {
       "sprintId": "SPRINT-000",

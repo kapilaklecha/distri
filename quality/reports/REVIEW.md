@@ -250,8 +250,76 @@ Evidence executed after the final fixes:
 
 Final independent review: no blocking findings remain. `CF-Q13-001` is `DONE`, its milestone and sprint are `COMPLETE`, and `CF-001-001` remains the next product ticket.
 
+## Remote CI workflow review — `CF-Q2-001`
+
+Checklist: `quality/feature-contract/REVIEW_CHECKLIST.md`.
+
+Reviewer: independent read-only agent. The implementation agent was not the sole reviewer.
+
+First independent review: BLOCKED. No P0 findings.
+
+### F1 — P1 — Tracking did not reflect observed CI
+
+Evidence: `project/tracking/feature-registry.json` still held `CF-Q2-001` as `BLOCKED`, both acceptance criteria as `pending`, review as `pending`, and verification as `not_run` with `NOT RUN: no remote repository or CI execution observed`, while the remote `quality` run had completed successfully.
+
+Why it matters: the registry is the progress source of truth and the verify gate enforces tracking integrity. A DONE claim without recorded evidence would be false.
+
+Resolution: attach `quality/reports/MANUAL_SETUP.md` and `.github/workflows/quality.yml` to both acceptance criteria, review, and verification through `tracking:update`, then move the ticket through `BLOCKED → IMPLEMENTED → VERIFYING → REVIEW → DONE` with `tracking:transition` and regenerate `PROGRESS.md`.
+
+Merge impact: resolved by the tracking writes recorded after this section.
+
+### F2 — P2 — Required check name was ambiguous
+
+Evidence: `quality/reports/MANUAL_SETUP.md` instructed requiring the `quality` status check, but the observed check is workflow `quality`, job `verify`.
+
+Why it matters: branch protection could require the wrong name and leave the gate unenforced.
+
+Resolution: `MANUAL_SETUP.md` now names `quality / verify` explicitly and records the workflow/job split.
+
+Merge impact: resolved; no code change required.
+
+### F3 — P2 — Evidence recorder was labelled reviewer
+
+Evidence: `quality/reports/MANUAL_SETUP.md` called the repository owner the reviewer while the ticket review field was still `pending`.
+
+Why it matters: evidence recording is not the independent review required by `quality/POLICY.md`.
+
+Resolution: relabelled as `Recorded by` and pointed to this review record.
+
+Merge impact: resolved.
+
+### Non-blocking findings
+
+- P3: GitHub Actions are pinned to `@v4` tags rather than SHAs. `MANUAL_SETUP.md` records SHA pinning as a conditional repository policy, not a current requirement.
+- P3: acceptance criterion `AC-Q2-1` contains the typo `ppnpm`. The workflow itself runs `pnpm install --frozen-lockfile` and `pnpm run verify`; the description is not executable.
+
+Evidence executed after the fixes:
+
+- `pnpm test` — executed, 45/45 tests pass.
+- `pnpm run check:tracking` — executed, registry, templates, and ledger match.
+- `pnpm run check:registry` — executed, registry valid with 18 items.
+- `pnpm run verify` — executed, all mandatory gates PASS; architecture and types are truthful SKIP.
+- Remote evidence — `GET /repos/kapilaklecha/distri/actions/runs/46022638567` returned `completed` / `success`; `GET /repos/kapilaklecha/distri/actions/runs/46022638567/jobs` returned one `verify` job with `success` and all steps successful. Independently re-fetched by the reviewer.
+
+Final independent review: no blocking findings remain once F1 is resolved through the tracking scripts. `quality` runs on pull requests and pushes to `main`; the remote run is observed and recorded.
+
+## Recovery test fixture regression — `quality/tests/tracking-ledger.test.mjs`
+
+The full `pnpm run verify` after `CF-Q2-001` closure failed one test: `tracking recovery restores the registry from the latest ledger snapshot` produced `invalid transition ACTIVE -> ACTIVE for MS-001-1`. The fixture called `tracking:transition MS-001-1 ACTIVE`, which depended on the milestone remaining `BLOCKED` and broke once the milestone legitimately moved to `ACTIVE`.
+
+Fix: the fixture now calls `tracking:update` on a dynamically read ticket id with `{ implementation: { reason: 'Recovery test' } }`. All original assertions remain unchanged.
+
+Checklist: `quality/feature-contract/REVIEW_CHECKLIST.md`. Independent read-only reviewer: implementation agent was not the sole reviewer.
+
+Independent review verdict: NO BLOCKING FINDINGS. No P0, P1, P2, or P3 findings. The test still proves scripted snapshot creation, direct-edit drift detection, byte-exact recovery, and clean ledger validation; it no longer depends on mutable production statuses.
+
+Evidence executed after the fix:
+
+- `node --test quality/tests/tracking-ledger.test.mjs` — executed, 10/10 tests pass.
+- `pnpm test` — executed, 45/45 tests pass.
+- `pnpm run verify` — executed, all mandatory gates PASS; architecture and types are truthful SKIP.
+
 ## Remaining non-merge blockers
 
-- Remote CI execution: `NOT RUN`.
-- Remote branch protection: not active.
+- Remote branch protection: not active. `CF-Q7-001` remains `BLOCKED`.
 - No product feature exists yet; `CF-001-001` remains `READY`.

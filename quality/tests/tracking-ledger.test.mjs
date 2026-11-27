@@ -253,8 +253,10 @@ test('tracking recovery restores the registry from the latest ledger snapshot', 
   const temp = makeTempRoot();
   try {
     const file = path.join(temp, TRACKED_FILES[0]);
-    const transition = runScript('tracking-transition.mjs', ['MS-001-1', 'ACTIVE', 'Recovery test'], temp, { TRACKING_LOCK_TIMEOUT_MS: '50' });
-    assert.equal(transition.status, 0, `${transition.stdout}${transition.stderr}`);
+    const recoveryRegistry = registryFrom(temp);
+    const patch = writeJsonInput(temp, 'inputs/recovery-update.json', { implementation: { reason: 'Recovery test' } });
+    const update = runScript('tracking-update.mjs', [recoveryRegistry.items[0].id, patch], temp, { TRACKING_LOCK_TIMEOUT_MS: '50' });
+    assert.equal(update.status, 0, `${update.stdout}${update.stderr}`);
 
     const original = fs.readFileSync(file, 'utf8');
     const registry = registryFrom(temp);
