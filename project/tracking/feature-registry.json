@@ -153,8 +153,8 @@
       "title": "Remote quality enforcement",
       "description": "Observe remote CI execution and enable branch protection for the quality gate.",
       "goal": "No merge can bypass the same verification gates that agents run locally.",
-      "status": "ACTIVE",
-      "previousStatus": "BLOCKED",
+      "status": "COMPLETE",
+      "previousStatus": "ACTIVE",
       "ticketIds": [
         "CF-Q2-001",
         "CF-Q7-001"
@@ -166,7 +166,7 @@
       "blockedReason": null,
       "createdAt": "2026-11-27",
       "updatedAt": "2026-11-27",
-      "completedAt": null
+      "completedAt": "2026-11-27"
     },
     {
       "id": "MS-001-2",
@@ -959,8 +959,8 @@
       "title": "Manual merge checklist and branch protection record",
       "type": "chore",
       "parentId": null,
-      "status": "BLOCKED",
-      "previousStatus": "IMPLEMENTED",
+      "status": "DONE",
+      "previousStatus": "REVIEW",
       "priority": "P1",
       "risk": "medium",
       "owner": "maintainer",
@@ -978,8 +978,11 @@
         {
           "id": "AC-Q7-1",
           "description": "Required remote protections are recorded and verified by an administrator",
-          "status": "pending",
-          "evidence": []
+          "status": "verified",
+          "evidence": [
+            "quality/reports/MANUAL_SETUP.md",
+            "quality/reports/REVIEW.md"
+          ]
         }
       ],
       "implementation": {
@@ -994,27 +997,34 @@
         "status": "not_required",
         "cases": [],
         "evidence": [],
-        "reason": "Repository settings require administrator action and cannot be verified locally"
+        "reason": "Repository settings verified through the public GitHub API and independent review; no unit tests required"
       },
       "review": {
-        "status": "pending",
+        "status": "done",
         "findings": [],
-        "evidence": [],
+        "evidence": [
+          "quality/reports/REVIEW.md"
+        ],
         "reason": null
       },
       "verification": {
-        "status": "not_run",
+        "status": "passed",
         "commands": [
-          "pnpm run check:policy"
+          "pnpm test",
+          "pnpm run check:policy",
+          "pnpm run verify",
+          "GET /repos/kapilaklecha/distri/branches/main",
+          "GET /repos/kapilaklecha/distri/rulesets/28246891"
         ],
         "evidence": [
-          "NOT RUN: branch protection is not active and no remote settings were observed"
+          "quality/reports/MANUAL_SETUP.md",
+          "quality/reports/REVIEW.md"
         ]
       },
-      "blockedReason": "Remote repository settings require administrator action; branch protection is not active.",
+      "blockedReason": null,
       "createdAt": "2026-11-27",
       "updatedAt": "2026-11-27",
-      "completedAt": null
+      "completedAt": "2026-11-27"
     },
     {
       "sprintId": "SPRINT-000",

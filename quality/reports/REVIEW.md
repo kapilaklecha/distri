@@ -319,7 +319,53 @@ Evidence executed after the fix:
 - `pnpm test` — executed, 45/45 tests pass.
 - `pnpm run verify` — executed, all mandatory gates PASS; architecture and types are truthful SKIP.
 
+## Branch protection review — `CF-Q7-001`
+
+Checklist: `quality/feature-contract/REVIEW_CHECKLIST.md`.
+
+Reviewer: independent read-only agent. The implementation agent was not the sole reviewer.
+
+First independent review: BLOCKED. No P0 findings.
+
+### F1 — P1 — Independent review evidence was stale and mislabelled
+
+Evidence: `quality/reports/MANUAL_SETUP.md` pointed to `quality/reports/REVIEW.md`, but that file still said remote branch protection was not active and had no CF-Q7-001 review section. It also called the administrator who configured the ruleset the reviewer, reversing the earlier correction made for CF-Q2-001.
+
+Why it matters: `quality/POLICY.md` requires a distinct independent reviewer, and evidence must exist when a ticket is closed.
+
+Resolution: this section records the independent review before closure; `MANUAL_SETUP.md` now labels that person `Configured by` and points to this record.
+
+Merge impact: resolved by this record.
+
+### F2 — P2 — Check name was recorded in display form
+
+Evidence: `MANUAL_SETUP.md` recorded `quality / verify`, but the API check-run context is `verify`.
+
+Why it matters: exact contexts matter when selecting required checks.
+
+Resolution: `MANUAL_SETUP.md` now records the literal context `verify` and notes the UI display form.
+
+Merge impact: resolved.
+
+### F3 — P2 — Branch protection fields were incomplete
+
+Evidence: `GET /repos/kapilaklecha/distri/branches/main` returns `protected: true` but classic `protection.enabled: false`; enforcement comes from the repository ruleset.
+
+Why it matters: recording only `protected: true` could imply classic protection is active.
+
+Resolution: `MANUAL_SETUP.md` now records both fields and names ruleset `Quality gate` (id `28246891`) as the enforcement source.
+
+Merge impact: resolved.
+
+Independent verification of remote state:
+
+- `GET /repos/kapilaklecha/distri/branches/main` — `protected: true`; classic `protection.enabled: false`.
+- `GET /repos/kapilaklecha/distri/rulesets/28246891` — `name: Quality gate`, `target: branch`, `enforcement: active`, target `refs/heads/main`.
+- Rules: `deletion`, `non_fast_forward`, `pull_request` with `required_approving_review_count: 1` and `dismiss_stale_reviews_on_push: true`, `required_status_checks` with context `verify` and `strict_required_status_checks_policy: true`.
+- The reviewer re-fetched both endpoints independently.
+
+Final independent review: no blocking findings remain once F1 is resolved through this record and the tracking scripts. CODEOWNERS path protection and SHA pinning are explicitly conditional and not claimed active.
+
 ## Remaining non-merge blockers
 
-- Remote branch protection: not active. `CF-Q7-001` remains `BLOCKED`.
 - No product feature exists yet; `CF-001-001` remains `READY`.
